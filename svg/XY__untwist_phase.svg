@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="180"
+  height="200"
+  viewBox="0 0 180 200"
+  role="img"
+  aria-labelledby="title description"
+>
+  <title id="title">Simultaneous YX untwist, phase extraction, and identity contraction</title>
+  <desc id="description">
+    A green and yellow crossing above a blue crossing straightens while a
+    green phase ring expands around the upper wires. At the same time, the
+    upper green wire changes to blue and the yellow wire changes to red. The
+    lower identity wires contract upward, leaving one centered gate height.
+  </desc>
+
+  <defs>
+    <filter
+      id="wire-glow"
+      filterUnits="userSpaceOnUse"
+      x="-20"
+      y="-20"
+      width="220"
+      height="140"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide-blur"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="near-blur"/>
+      <feMerge>
+        <feMergeNode in="wide-blur"/>
+        <feMergeNode in="near-blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter
+      id="ring-glow"
+      filterUnits="userSpaceOnUse"
+      x="-100"
+      y="-35"
+      width="200"
+      height="70"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide-blur"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="near-blur"/>
+      <feMerge>
+        <feMergeNode in="wide-blur"/>
+        <feMergeNode in="near-blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .wire {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+        filter: url(#wire-glow);
+      }
+
+      .wire-clearance {
+        fill: none;
+        stroke: #020207;
+        stroke-width: 11;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .phase-ring {
+        fill: none;
+        stroke: #58ff7a;
+        stroke-width: 2;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        filter: url(#ring-glow);
+      }
+
+      .guide {
+        fill: none;
+        stroke: #21114a;
+        stroke-width: 1;
+        opacity: 0.7;
+        vector-effect: non-scaling-stroke;
+      }
+    </style>
+  </defs>
+
+  <rect width="180" height="200" fill="#020207"/>
+  <path class="guide" d="M 0 100 H 180" aria-hidden="true"/>
+
+  <!--
+    All animations share the same six-second timeline:
+      0–15%   hold the initial YX crossing
+      15–65%  untwist, expand the ring, and shift colors together
+      65–100% hold the completed, centered iZ result
+  -->
+  <g
+    id="combined-transformation"
+    data-operation="untwist-extract-phase-and-contract-identity"
+  >
+    <!-- The surviving upper gate moves down half a cell to center itself. -->
+    <g id="upper-stage">
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        dur="6s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0; 0.15; 0.65; 1"
+        keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+        values="0 0; 0 0; 0 50; 0 50"
+      />
+
+    <!-- Rear half of the expanding phase ring. -->
+    <g transform="translate(90 50)">
+      <g opacity="0">
+        <path class="phase-ring" d="M -76 0 A 76 15 0 0 1 76 0"/>
+        <animateTransform
+          attributeName="transform"
+          type="scale"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="0; 0; 1; 1"
+        />
+        <animate
+          attributeName="opacity"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="0; 0; 1; 1"
+        />
+      </g>
+    </g>
+
+    <!-- Animated clearance follows the upper wires over the rear ring. -->
+    <g id="upper-wire-clearance" aria-hidden="true">
+      <path
+        class="wire-clearance"
+        d="M 48 0 C 64 25, 112 75, 132 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 48 0 C 48 25, 48 75, 48 100;
+            M 48 0 C 48 25, 48 75, 48 100
+          "
+        />
+      </path>
+
+      <path
+        class="wire-clearance"
+        d="M 132 0 C 114 25, 67 75, 48 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 132 0 C 132 25, 132 75, 132 100;
+            M 132 0 C 132 25, 132 75, 132 100
+          "
+        />
+      </path>
+    </g>
+
+    <!-- Upper Y wires straighten and undergo the negative-i color shift. -->
+    <g id="upper-wires" data-operation="negative-i-phase-shift">
+      <path
+        id="upper-green-to-blue-wire"
+        class="wire"
+        stroke="#58ff7a"
+        d="M 48 0 C 64 25, 112 75, 132 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 48 0 C 48 25, 48 75, 48 100;
+            M 48 0 C 48 25, 48 75, 48 100
+          "
+        />
+        <animate
+          attributeName="stroke"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="#58ff7a; #58ff7a; #5277ff; #5277ff"
+        />
+      </path>
+
+      <path
+        id="upper-yellow-to-red-wire"
+        class="wire"
+        stroke="#ffe45e"
+        d="M 132 0 C 114 25, 67 75, 48 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 132 0 C 132 25, 132 75, 132 100;
+            M 132 0 C 132 25, 132 75, 132 100
+          "
+        />
+        <animate
+          attributeName="stroke"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="#ffe45e; #ffe45e; #ff6681; #ff6681"
+        />
+      </path>
+    </g>
+
+    <!-- Front half of the expanding phase ring. -->
+    <g transform="translate(90 50)">
+      <g opacity="0">
+        <path class="phase-ring" d="M -76 0 A 76 15 0 0 0 76 0"/>
+        <animateTransform
+          attributeName="transform"
+          type="scale"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="0; 0; 1; 1"
+        />
+        <animate
+          attributeName="opacity"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="0; 0; 1; 1"
+        />
+      </g>
+    </g>
+
+    </g>
+
+    <!--
+      The lower identity wires untwist and collapse into the moving upper
+      endpoints. Their bottom ends move up while their top ends move down.
+    -->
+    <g id="lower-wires" transform="translate(0 100)">
+      <animate
+        attributeName="opacity"
+        dur="6s"
+        repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0; 0.15; 0.65; 1"
+        keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+        values="1; 1; 0; 0"
+      />
+
+      <path
+        id="lower-blue-left-wire"
+        class="wire"
+        stroke="#5277ff"
+        d="M 132 0 C 114 25, 67 75, 48 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 132 0 C 114 25, 67 75, 48 100;
+            M 48 50 C 48 50, 48 50, 48 50;
+            M 48 50 C 48 50, 48 50, 48 50
+          "
+        />
+      </path>
+
+      <path
+        id="lower-blue-right-wire"
+        class="wire"
+        stroke="#5277ff"
+        d="M 48 0 C 64 25, 112 75, 132 100"
+      >
+        <animate
+          attributeName="d"
+          dur="6s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keyTimes="0; 0.15; 0.65; 1"
+          keySplines="0 0 1 1; 0.4 0 0.2 1; 0 0 1 1"
+          values="
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 48 0 C 64 25, 112 75, 132 100;
+            M 132 50 C 132 50, 132 50, 132 50;
+            M 132 50 C 132 50, 132 50, 132 50
+          "
+        />
+      </path>
+    </g>
+  </g>
+</svg>

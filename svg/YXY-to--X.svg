@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="2060"
+  height="820"
+  viewBox="0 0 2060 820"
+  role="img"
+  aria-labelledby="title description"
+>
+  <title id="title">Two paths from YXY to negative one X</title>
+  <desc id="description">
+    A commuting tableau on a black background. YXY branches through the
+    upper path Y times iZ and the lower path negative iZ times Y. Both paths
+    simplify through phase-decorated X gates and converge on negative one X.
+  </desc>
+
+  <defs>
+    <filter
+      id="gate-glow"
+      filterUnits="userSpaceOnUse"
+      x="-20"
+      y="-20"
+      width="220"
+      height="140"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide-blur"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="near-blur"/>
+      <feMerge>
+        <feMergeNode in="wide-blur"/>
+        <feMergeNode in="near-blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter
+      id="white-glow"
+      filterUnits="userSpaceOnUse"
+      x="-20"
+      y="-20"
+      width="100"
+      height="76"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .wire {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+        filter: url(#gate-glow);
+      }
+
+      .wire-a { stroke: var(--wire-a, #5277ff); }
+      .wire-b { stroke: var(--wire-b, #5277ff); }
+
+      .wire-clearance {
+        fill: none;
+        stroke: #020207;
+        stroke-width: 11;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .phase-ring {
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        filter: url(#gate-glow);
+      }
+
+      .phase-i { stroke: #58ff7a; }
+      .phase-negative-i { stroke: #ffe45e; }
+      .phase-negative-one { stroke: #ff6681; }
+
+      .track {
+        fill: none;
+        stroke: #21114a;
+        stroke-width: 1;
+        opacity: 0.55;
+        stroke-dasharray: 3 9;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .equivalence-link {
+        fill: none;
+        stroke: #7165a8;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        opacity: 0.6;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .equals-bar {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 7;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        filter: url(#white-glow);
+      }
+
+      .step-label {
+        fill: #f5f6ff;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 22px;
+        text-anchor: middle;
+      }
+
+      .path-label {
+        fill: #b9b4d7;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 17px;
+        letter-spacing: 1.5px;
+        text-anchor: middle;
+      }
+    </style>
+
+    <!-- Reusable 180 by 100 gate geometries. -->
+    <symbol id="gate-crossing" viewBox="0 0 180 100" overflow="visible">
+      <path class="wire wire-a" d="M 48 0 C 64 25, 112 75, 132 100"/>
+      <path class="wire wire-b" d="M 132 0 C 114 25, 67 75, 48 100"/>
+    </symbol>
+
+    <symbol id="gate-crossing-with-clearance" viewBox="0 0 180 100" overflow="visible">
+      <path class="wire-clearance" d="M 48 0 C 64 25, 112 75, 132 100"/>
+      <path class="wire-clearance" d="M 132 0 C 114 25, 67 75, 48 100"/>
+      <path class="wire wire-a" d="M 48 0 C 64 25, 112 75, 132 100"/>
+      <path class="wire wire-b" d="M 132 0 C 114 25, 67 75, 48 100"/>
+    </symbol>
+
+    <symbol id="gate-straight-with-clearance" viewBox="0 0 180 100" overflow="visible">
+      <path class="wire-clearance" d="M 48 0 C 47 30, 49 70, 48 100"/>
+      <path class="wire-clearance" d="M 132 0 C 131 30, 133 70, 132 100"/>
+      <path class="wire wire-a" d="M 48 0 C 47 30, 49 70, 48 100"/>
+      <path class="wire wire-b" d="M 132 0 C 131 30, 133 70, 132 100"/>
+    </symbol>
+
+    <symbol id="equals" viewBox="0 0 60 36" overflow="visible">
+      <rect x="3" y="0" width="54" height="36" rx="12" fill="#020207" opacity="0.92"/>
+      <path class="equals-bar" d="M 13 11 H 47"/>
+      <path class="equals-bar" d="M 13 25 H 47"/>
+    </symbol>
+  </defs>
+
+  <rect width="2060" height="820" fill="#020207"/>
+
+  <!-- Quiet row guides keep the two derivations visually aligned. -->
+  <g id="row-guides" aria-hidden="true">
+    <path class="track" d="M 270 160 H 1440"/>
+    <path class="track" d="M 270 660 H 1440"/>
+  </g>
+
+  <!-- Connectors are behind every gate and label. -->
+  <g id="connectors" aria-hidden="true">
+    <path class="equivalence-link" d="M 220 410 C 255 410, 255 160, 300 160"/>
+    <path class="equivalence-link" d="M 220 410 C 255 410, 255 660, 300 660"/>
+
+    <path class="equivalence-link" d="M 480 160 H 610"/>
+    <path class="equivalence-link" d="M 790 160 H 920"/>
+    <path class="equivalence-link" d="M 1100 160 H 1230"/>
+    <path class="equivalence-link" d="M 480 660 H 610"/>
+    <path class="equivalence-link" d="M 790 660 H 920"/>
+    <path class="equivalence-link" d="M 1100 660 H 1230"/>
+
+    <path class="equivalence-link" d="M 1410 160 C 1470 160, 1470 410, 1510 410"/>
+    <path class="equivalence-link" d="M 1410 660 C 1470 660, 1470 410, 1510 410"/>
+    <path class="equivalence-link" d="M 1690 410 H 1830"/>
+  </g>
+
+  <!-- Shared source: YXY. -->
+  <g id="source-yxy" transform="translate(40 260)" aria-label="YXY">
+    <use
+      href="#gate-crossing"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#ffe45e"
+    />
+    <use
+      href="#gate-crossing"
+      y="100"
+      width="180"
+      height="100"
+      style="--wire-a:#5277ff; --wire-b:#5277ff"
+    />
+    <use
+      href="#gate-crossing"
+      y="200"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#ffe45e"
+    />
+  </g>
+  <text class="step-label" x="130" y="592">YXY</text>
+
+  <!-- Upper path: Y(XY). -->
+  <text class="path-label" x="855" y="34">PATH 1</text>
+
+  <g id="top-izy" transform="translate(300 60)" aria-label="Green-phase Z above Y">
+    <g data-phase="i">
+      <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+      <use
+        href="#gate-straight-with-clearance"
+        width="180"
+        height="100"
+        style="--wire-a:#5277ff; --wire-b:#ff6681"
+      />
+      <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+    </g>
+    <use
+      href="#gate-crossing"
+      y="100"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#ffe45e"
+    />
+  </g>
+  <text class="step-label" x="390" y="294">Y(iZ)</text>
+
+  <use href="#equals" x="230" y="267" width="60" height="36"/>
+  <use href="#equals" x="515" y="142" width="60" height="36"/>
+
+  <!-- The red phase has slid down: iI above iX. -->
+  <g id="top-phase-slid-down" transform="translate(610 60)" aria-label="Phase-i identity above phase-i X">
+    <g data-gate="I" data-phase="i">
+      <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+      <use
+        href="#gate-straight-with-clearance"
+        width="180"
+        height="100"
+        style="--wire-a:#5277ff; --wire-b:#5277ff"
+      />
+      <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+    </g>
+    <use
+      href="#gate-crossing"
+      y="100"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#58ff7a"
+    />
+  </g>
+  <text class="step-label" x="700" y="294">(iX)(iI)</text>
+
+  <use href="#equals" x="825" y="142" width="60" height="36"/>
+
+  <g id="top-i-ix" transform="translate(920 110)" data-phase="i" aria-label="i times iX">
+    <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+    <use
+      href="#gate-crossing-with-clearance"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#58ff7a"
+    />
+    <path class="phase-ring phase-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+  </g>
+  <text class="step-label" x="1010" y="244">i(iX)</text>
+
+  <use href="#equals" x="1135" y="142" width="60" height="36"/>
+
+  <g
+    id="top-ii-x"
+    transform="translate(1230 110)"
+    data-phase="-1"
+    data-phase-factors="i i"
+    aria-label="iiX shown as two phase i rings around X"
+  >
+    <!-- Rear halves of the two separate phase-i rings. -->
+    <path class="phase-ring phase-i" d="M 14 33 A 76 13 0 0 1 166 33"/>
+    <path class="phase-ring phase-i" d="M 14 67 A 76 13 0 0 1 166 67"/>
+    <use
+      href="#gate-crossing-with-clearance"
+      width="180"
+      height="100"
+      style="--wire-a:#5277ff; --wire-b:#5277ff"
+    />
+    <!-- Front halves complete both three-dimensional hoops. -->
+    <path class="phase-ring phase-i" d="M 14 33 A 76 13 0 0 0 166 33"/>
+    <path class="phase-ring phase-i" d="M 14 67 A 76 13 0 0 0 166 67"/>
+  </g>
+  <text class="step-label" x="1320" y="244">i(iX)</text>
+
+  <use href="#equals" x="1425" y="267" width="60" height="36"/>
+
+  <!-- Lower path: (YX)Y. -->
+  <text class="path-label" x="855" y="534">PATH 2</text>
+
+  <g id="bottom-y-negative-iz" transform="translate(300 560)" aria-label="Y above yellow-phase Z">
+    <use
+      href="#gate-crossing"
+      width="180"
+      height="100"
+      style="--wire-a:#58ff7a; --wire-b:#ffe45e"
+    />
+    <g transform="translate(0 100)" data-phase="-i">
+      <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+      <use
+        href="#gate-straight-with-clearance"
+        width="180"
+        height="100"
+        style="--wire-a:#5277ff; --wire-b:#ff6681"
+      />
+      <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+    </g>
+  </g>
+  <text class="step-label" x="390" y="794">(-iZ)Y</text>
+
+  <use href="#equals" x="230" y="517" width="60" height="36"/>
+  <use href="#equals" x="515" y="642" width="60" height="36"/>
+
+  <!-- The red phase has slid up: negative-i X above negative-i I. -->
+  <g id="bottom-phase-slid-up" transform="translate(610 560)" aria-label="Negative-i X above negative-i identity">
+    <use
+      href="#gate-crossing"
+      width="180"
+      height="100"
+      style="--wire-a:#ffe45e; --wire-b:#ffe45e"
+    />
+    <g transform="translate(0 100)" data-gate="I" data-phase="-i">
+      <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+      <use
+        href="#gate-straight-with-clearance"
+        width="180"
+        height="100"
+        style="--wire-a:#5277ff; --wire-b:#5277ff"
+      />
+      <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+    </g>
+  </g>
+  <text class="step-label" x="700" y="794">(-iI)(-iX)</text>
+
+  <use href="#equals" x="825" y="642" width="60" height="36"/>
+
+  <g id="bottom-negative-i-negative-ix" transform="translate(920 610)" data-phase="-i" aria-label="negative i times negative iX">
+    <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 1 166 50"/>
+    <use
+      href="#gate-crossing-with-clearance"
+      width="180"
+      height="100"
+      style="--wire-a:#ffe45e; --wire-b:#ffe45e"
+    />
+    <path class="phase-ring phase-negative-i" d="M 14 50 A 76 15 0 0 0 166 50"/>
+  </g>
+  <text class="step-label" x="1010" y="744">-i(-iX)</text>
+
+  <use href="#equals" x="1135" y="642" width="60" height="36"/>
+
+  <g
+    id="bottom-negative-i-negative-i-x"
+    transform="translate(1230 610)"
+    data-phase="-1"
+    data-phase-factors="-i -i"
+    aria-label="negative i negative i X shown as two negative-i rings around X"
+  >
+    <!-- Rear halves of the two separate negative-i rings. -->
+    <path class="phase-ring phase-negative-i" d="M 14 33 A 76 13 0 0 1 166 33"/>
+    <path class="phase-ring phase-negative-i" d="M 14 67 A 76 13 0 0 1 166 67"/>
+    <use
+      href="#gate-crossing-with-clearance"
+      width="180"
+      height="100"
+      style="--wire-a:#5277ff; --wire-b:#5277ff"
+    />
+    <!-- Front halves complete both three-dimensional hoops. -->
+    <path class="phase-ring phase-negative-i" d="M 14 33 A 76 13 0 0 0 166 33"/>
+    <path class="phase-ring phase-negative-i" d="M 14 67 A 76 13 0 0 0 166 67"/>
+  </g>
+  <text class="step-label" x="1320" y="744">-i(-iX)</text>
+
+  <use href="#equals" x="1425" y="517" width="60" height="36"/>
+
+  <!-- Shared penultimate form: a single negative-one phase around X. -->
+  <g
+    id="shared-negative-one-ringed-x"
+    transform="translate(1510 360)"
+    data-gate="X"
+    data-phase="-1"
+    aria-label="X with one negative-one phase ring"
+  >
+    <path class="phase-ring phase-negative-one" d="M 14 50 A 76 15 0 0 1 166 50"/>
+    <use
+      href="#gate-crossing-with-clearance"
+      width="180"
+      height="100"
+      style="--wire-a:#5277ff; --wire-b:#5277ff"
+    />
+    <path class="phase-ring phase-negative-one" d="M 14 50 A 76 15 0 0 0 166 50"/>
+  </g>
+  <text class="step-label" x="1600" y="494">(-1)X</text>
+
+  <use href="#equals" x="1730" y="392" width="60" height="36"/>
+
+  <!-- Shared result: the negative-one phase integrated into X. -->
+  <g id="result-negative-one-x" transform="translate(1830 360)" aria-label="negative one X">
+    <use
+      href="#gate-crossing"
+      width="180"
+      height="100"
+      style="--wire-a:#ff6681; --wire-b:#ff6681"
+    />
+  </g>
+  <text class="step-label" x="1920" y="494">-1X</text>
+</svg>
