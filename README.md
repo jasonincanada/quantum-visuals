@@ -58,16 +58,16 @@ are formed by placing those cells at successive 100-unit vertical offsets.
 
 | Visual element | Meaning | 2x2 matrix equivalent |
 | --- | --- | --- |
-| Straight blue wires | `I` | $\begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix}$ |
-| Two crossed blue wires | `X` | $\begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}$ |
-| Crossed green/yellow wires | `Y` | $\begin{bmatrix}0 & -i \\ i & 0\end{bmatrix}$ |
-| Straight blue/red wires | `Z` | $\begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}$ |
-| Green ring | Overall phase `i` | $iI = \begin{bmatrix}i & 0 \\ 0 & i\end{bmatrix}$ |
-| Yellow ring | Overall phase `-i` | $-iI = \begin{bmatrix}-i & 0 \\ 0 & -i\end{bmatrix}$ |
-| Red ring | Overall phase `-1` | $-I = \begin{bmatrix}-1 & 0 \\ 0 & -1\end{bmatrix}$ |
-| All-green X | `iX` | $\begin{bmatrix}0 & i \\ i & 0\end{bmatrix}$ |
-| All-yellow X | `-iX` | $\begin{bmatrix}0 & -i \\ -i & 0\end{bmatrix}$ |
-| All-red X | `-1X` | $\begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix}$ |
+| Straight blue wires | `I` | $`\begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix}`$ |
+| Two crossed blue wires | `X` | $`\begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}`$ |
+| Crossed green/yellow wires | `Y` | $`\begin{bmatrix}0 & -i \\ i & 0\end{bmatrix}`$ |
+| Straight blue/red wires | `Z` | $`\begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}`$ |
+| Green ring | Overall phase `i` | $`iI = \begin{bmatrix}i & 0 \\ 0 & i\end{bmatrix}`$ |
+| Yellow ring | Overall phase `-i` | $`-iI = \begin{bmatrix}-i & 0 \\ 0 & -i\end{bmatrix}`$ |
+| Red ring | Overall phase `-1` | $`-I = \begin{bmatrix}-1 & 0 \\ 0 & -1\end{bmatrix}`$ |
+| All-green X | `iX` | $`\begin{bmatrix}0 & i \\ i & 0\end{bmatrix}`$ |
+| All-yellow X | `-iX` | $`\begin{bmatrix}0 & -i \\ -i & 0\end{bmatrix}`$ |
+| All-red X | `-1X` | $`\begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix}`$ |
 
 ## Other
 
